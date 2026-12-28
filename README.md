@@ -76,8 +76,28 @@ flowchart TD
     style T fill:#278044,color:#fff
 ```
 
+```mermaid
 flowchart TD
-A([Début]) --> B{"Nombre de mines < 40 ?"}
-B -->|Oui| C[Placement aléatoire des mines]
-C --> B
-B -->|Non| D([Fin])
+    A([Début]) --> B[Définir SIZE à 16]
+    B --> C[Créer le tableau grid de SIZE × SIZE]
+    C --> D([Fin])
+```
+
+```mermaid
+
+```
+
+```mermaid
+flowchart TD
+    A([Début]) --> B[Tableau]
+    B --> C["{0}"]
+    C --> D([Fin])
+```
+
+```mermaid
+flowchart TD
+    A([Début]) --> B{"Nombre de mines < 40 ?"}
+    B -->|Oui| C[Placement aléatoire des mines]
+    C --> B
+    B -->|Non| D([Fin])
+```
