@@ -75,3 +75,9 @@ flowchart TD
     style O fill:#a83232,color:#fff
     style T fill:#278044,color:#fff
 ```
+
+flowchart TD
+A([Début]) --> B{"Nombre de mines < 40 ?"}
+B -->|Oui| C[Placement aléatoire des mines]
+C --> B
+B -->|Non| D([Fin])
