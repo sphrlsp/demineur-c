@@ -101,3 +101,18 @@ flowchart TD
     C --> B
     B -->|Non| D([Fin])
 ```
+
+```mermaid
+flowchart TD
+    A([Début]) --> B[Récupérer les coordonnées de la mine en paramètres]
+    B --> C[Définir le périmètre : -1, 0, +1]
+    C --> D[Parcourir le périmètre avec deux boucles for]
+    D --> E{Coordonnées comprises entre 0 et 15 ?}
+    E -->|Oui| F{Case différente de 13 ?}
+    F -->|Oui| G[Ajouter 1 à la valeur de la case]
+    F -->|Non| H{Périmètre terminé ?}
+    E -->|Non| H
+    G --> H
+    H -->|Non| D
+    H -->|Oui| I([Fin])
+```
