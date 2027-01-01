@@ -115,6 +115,7 @@ flowchart TD
     G --> H
     H -->|Non| D
     H -->|Oui| I([Fin])
+```
 
 ```mermaid
 flowchart TD
