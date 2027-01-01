@@ -102,7 +102,7 @@ flowchart TD
     B -->|Non| D([Fin])
 ```
 
-```mermaid
+````mermaid
 flowchart TD
     A([Début]) --> B[Récupérer les coordonnées de la mine en paramètres]
     B --> C[Définir le périmètre : -1, 0, +1]
@@ -115,4 +115,47 @@ flowchart TD
     G --> H
     H -->|Non| D
     H -->|Oui| I([Fin])
+
+```mermaid
+flowchart TD
+    A([Clic gauche]) --> B{État égal à 0 ?}
+    B -->|Non| C[Ne rien modifier]
+    B -->|Oui| D[Modifier état : 0 devient 20]
+    D --> E{Contenu réel ?}
+    E -->|13| F([Défaite])
+    E -->|0| G[Appeler la fonction de propagation]
+    E -->|1 à 8| H[Révélation individuelle]
+    C --> I([Fin])
+    G --> I
+    H --> I
+    style F fill:#a83232,color:#fff
+````
+
+```mermaid
+flowchart TD
+    A([Clic droit]) --> B{État de la case ?}
+
+    B -->|Cachée| C{Nombre de drapeaux placés inférieur à 40 ?}
+    B -->|Révélée| D[Ne rien modifier]
+    B -->|Drapeau| E[Retirer le drapeau]
+
+    C -->|Oui| F[Placer le drapeau]
+    C -->|Non| D
+
+    F --> G[Diminuer le compteur de drapeaux disponibles de 1]
+    E --> H[Augmenter le compteur de drapeaux disponibles de 1]
+
+    G --> I([Fin])
+    H --> I
+    D --> I
+```
+
+```mermaid
+flowchart TD
+    A([Début]) --> B[Récupérer les coordonnées]
+    B --> C{X et Y compris entre 0 et 15 ?}
+    C -->|Oui| D([Coordonnées autorisées])
+    C -->|Non| E([Coordonnées refusées])
+    style D fill:#278044,color:#fff
+    style E fill:#a83232,color:#fff
 ```
