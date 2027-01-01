@@ -19,12 +19,11 @@ flowchart TD
     F --> G
     G -->|Oui| H([Victoire])
     G -->|Non| A
-
     style C fill:#a83232,color:#fff
     style H fill:#278044,color:#fff
 ```
 
-## Logique algo
+## Logique algorithmique générale
 
 ```mermaid
 flowchart TD
@@ -76,6 +75,8 @@ flowchart TD
     style T fill:#278044,color:#fff
 ```
 
+## Création du tableau
+
 ```mermaid
 flowchart TD
     A([Début]) --> B[Définir SIZE à 16]
@@ -83,9 +84,7 @@ flowchart TD
     C --> D([Fin])
 ```
 
-```mermaid
-
-```
+## Initialisation du tableau
 
 ```mermaid
 flowchart TD
@@ -94,15 +93,20 @@ flowchart TD
     C --> D([Fin])
 ```
 
+## Placement aléatoire des mines
+
 ```mermaid
 flowchart TD
     A([Début]) --> B{"Nombre de mines < 40 ?"}
-    B -->|Oui| C[Placement aléatoire des mines]
-    C --> B
-    B -->|Non| D([Fin])
+    B -->|Oui| C[Placement aléatoire d'une mine]
+    C --> D[Actualisation des cases adjacentes]
+    D --> B
+    B -->|Non| E([Fin])
 ```
 
-````mermaid
+## Calcul des mines adjacentes
+
+```mermaid
 flowchart TD
     A([Début]) --> B[Récupérer les coordonnées de la mine en paramètres]
     B --> C[Définir le périmètre : -1, 0, +1]
@@ -117,6 +121,36 @@ flowchart TD
     H -->|Oui| I([Fin])
 ```
 
+## Structure des cases
+
+```mermaid
+flowchart TD
+    A[Case] --> B[Contenu réel]
+    A --> C[État]
+
+    B --> D[0 : Case vide]
+    B --> E[1 à 8 : Mines adjacentes]
+    B --> F[13 : Mine]
+
+    C --> G[0 : Cachée]
+    C --> H[15 : Drapeau]
+    C --> I[20 : Révélée]
+```
+
+## Vérification des coordonnées
+
+```mermaid
+flowchart TD
+    A([Début]) --> B[Récupérer les coordonnées]
+    B --> C{X et Y compris entre 0 et 15 ?}
+    C -->|Oui| D([Coordonnées autorisées])
+    C -->|Non| E([Coordonnées refusées])
+    style D fill:#278044,color:#fff
+    style E fill:#a83232,color:#fff
+```
+
+## Clic gauche
+
 ```mermaid
 flowchart TD
     A([Clic gauche]) --> B{État égal à 0 ?}
@@ -130,7 +164,9 @@ flowchart TD
     G --> I
     H --> I
     style F fill:#a83232,color:#fff
-````
+```
+
+## Clic droit
 
 ```mermaid
 flowchart TD
@@ -152,11 +188,5 @@ flowchart TD
 ```
 
 ```mermaid
-flowchart TD
-    A([Début]) --> B[Récupérer les coordonnées]
-    B --> C{X et Y compris entre 0 et 15 ?}
-    C -->|Oui| D([Coordonnées autorisées])
-    C -->|Non| E([Coordonnées refusées])
-    style D fill:#278044,color:#fff
-    style E fill:#a83232,color:#fff
+
 ```
